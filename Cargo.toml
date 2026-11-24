@@ -1,0 +1,36 @@
+[package]
+name = "jj-archive"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.97.1"
+description = "Export the tracked tree of a Jujutsu revision as an archive"
+license = "Apache-2.0"
+
+[[bin]]
+name = "jj-archive"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+bzip2 = "0.6"
+clap = { version = "4.6", features = ["derive"] }
+dunce = "1.0"
+filetime = "0.2"
+flate2 = "1.1"
+futures = "0.3"
+gix = { version = "0.90", default-features = false }
+jiff = "0.2"
+jj-cli = { version = "=0.47.1", default-features = false, features = ["git"] }
+jj-core = "=0.47.1"
+jj-frontend = { version = "=0.47.1", features = ["git"] }
+jj-lib = "=0.47.1"
+libc = "0.2"
+lzma-rust2 = { version = "0.25", default-features = false, features = ["std", "encoder", "xz"] }
+pollster = "1.0"
+tar = "0.4"
+tempfile = "3.27"
+zip = { version = "6.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+zstd = { version = "0.13", default-features = false }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", features = ["fs"] }
